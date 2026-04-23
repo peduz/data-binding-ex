@@ -1,59 +1,24 @@
-import axios from "axios";
-import 'bootstrap/dist/css/bootstrap.min.css';
-import { useEffect, useState } from "react";
-import './App.css';
+import { BrowserRouter, Route, Routes } from "react-router-dom"
+import DefaultLayout from "./layout/DefaultLayout"
+import CharacterDetailPage from "./pages/characters/CharacterDetailPage"
+import CharactersListPage from "./pages/characters/CharactersListPage"
+import HomePage from './pages/HomePage'
 
-export default function App() {
-
-  const [characters, setCharacters] = useState([])
-  const [page, setPage] = useState(1)
-
-  function fetchCharacters(currentPage) {
-    axios.get(`https://rickandmortyapi.com/api/character?page=${currentPage}`)
-      .then(response => setCharacters(response.data.results))
-      .catch(error => console.error("Errore nel caricamento dei dati dei personaggi ", error))
-  }
-
-  useEffect(() => {
-    fetchCharacters(page)
-  }, [page])
-
-  function goPrev() {
-    setPage(page - 1)
-  }
-
-  function goNext() {
-    setPage(page + 1)
-  }
+const App = () => {
 
   return (
-    <div className="container">
-      <h1>Rick & Morty - Wiki</h1>
-
-      <div className="pagination">
-        <button className="pagination-btn" onClick={goPrev}>Prev page</button>
-        <button className="pagination-btn" onClick={goNext}>Next page</button>
-      </div>
-
-      <div className="characters">
-        {
-          characters.map((character) => (
-            <div className="character" key={character.id}>
-              <div className="character-image">
-                <img src={character.image} alt={character.name} />
-              </div>
-              <div className="character-info">
-                <p className="character-name">{character.name}</p>
-                <p className="character-status-origin">
-                  <span className={`status-icon is-${character.status.toLowerCase()}`}></span>
-                  {character.status} - {character.origin.name}
-                </p>
-
-              </div>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  );
+    <BrowserRouter>
+      <Routes>
+        <Route Component={DefaultLayout}>
+          <Route index element={<HomePage />} />
+          <Route path="/characters" >
+            <Route index element={<CharactersListPage />} />
+            <Route path=":id" element={<CharacterDetailPage />} />
+          </Route>
+        </Route>
+      </Routes>
+    </BrowserRouter >
+  )
 }
+
+export default App;
