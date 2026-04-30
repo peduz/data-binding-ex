@@ -1,11 +1,21 @@
 import { Link } from "react-router-dom";
 
 
-const CharacterDetailCard = ({ character }) => {
+const CharacterDetailCard = ({ character, addFavorite, removeFavorite, isFavorite }) => {
+
+    const toggleFavorite = () => {
+        isFavorite(character.id) ? removeFavorite(character.id) : addFavorite(character.id)
+    }
+
     return (
         <div className="character-detail">
-            <h2>{character.name} </h2>
 
+            <div className="character-name-row">
+                <h2>{character.name} </h2>
+                <span className="heart-icon" onClick={toggleFavorite}>
+                    {isFavorite(character.id) ? '❤️' : '🤍'}
+                </span>
+            </div>
             <img src={character.image} alt={character.name} />
             <p> Status: {character.status} </p>
             <p> Species: {character.species} </p>

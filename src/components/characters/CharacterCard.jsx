@@ -1,7 +1,18 @@
 import { Link } from "react-router-dom";
 
 
-const CharacterCard = ({ character }) => {
+const CharacterCard = ({ character, addFavorite, removeFavorite, isFavorite }) => {
+
+    const toggleFavorite = () => {
+
+        if (isFavorite(character.id)) {
+            removeFavorite(character.id)
+        } else {
+            addFavorite(character.id)
+        }
+
+        //isFavorite(character.id) ? removeFavorite(character.id) : addFavorite(character.id)
+    }
 
     return (
         <div className="character" key={character.id}>
@@ -9,7 +20,14 @@ const CharacterCard = ({ character }) => {
                 <img src={character.image} alt={character.name} />
             </div>
             <div className="character-info">
-                <p className="character-name">{character.name}</p>
+                <div className="character-name-row">
+                    <span className="character-name">{character.name}</span>
+
+                    <span onClick={toggleFavorite} className="heart-icon">
+                        {isFavorite(character.id) ? '❤️' : '🤍'}
+                    </span>
+
+                </div>
                 <p className="character-status-origin">
                     <span className={`status-icon is-${character.status.toLowerCase()}`}></span>
                     {character.status} - {character.origin.name}

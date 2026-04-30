@@ -8,7 +8,7 @@ body {
   width: 100%;
   height: 100vh;
   font-family: sans-serif;
-  background-color: rgb(39, 43, 51);
+  background-color: rgb(39, 43, 51) !important;
 }
 
 h1 {
@@ -149,4 +149,15 @@ h1 {
   margin: 0.5rem 0;
   font-size: 1.1rem;
   color: #e0e0e0;
+}
+
+.heart-icon {
+  cursor: pointer;
+}
+
+.character-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
 }

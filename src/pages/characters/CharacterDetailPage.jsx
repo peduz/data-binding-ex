@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import CharacterDetailCard from '../../components/characters/CharacterDetailCard';
 
 
-const CharacterDetailPage = () => {
+const CharacterDetailPage = ({ addFavorite, removeFavorite, isFavorite }) => {
     const { id } = useParams();
 
     const [character, setCharacter] = useState();
@@ -21,7 +21,11 @@ const CharacterDetailPage = () => {
         <div className="container">
             {
                 character ? (
-                    <CharacterDetailCard character={character} />
+                    <CharacterDetailCard character={character}
+                        addFavorite={addFavorite}
+                        removeFavorite={removeFavorite}
+                        isFavorite={isFavorite}
+                    />
                 ) :
                     (
                         <p className="loader">Loading...</p>

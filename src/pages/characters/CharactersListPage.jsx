@@ -1,34 +1,14 @@
-import axios from "axios";
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { useEffect, useState } from "react";
+import { Link } from 'react-router-dom';
 import CharacterCard from "../../components/characters/CharacterCard";
 
-export default function CharactersListPage() {
-
-    const [characters, setCharacters] = useState([])
-    const [page, setPage] = useState(1)
-
-    function fetchCharacters(currentPage) {
-        axios.get(`https://rickandmortyapi.com/api/character?page=${currentPage}`)
-            .then(response => setCharacters(response.data.results))
-            .catch(error => console.error("Errore nel caricamento dei dati dei personaggi ", error))
-    }
-
-    useEffect(() => {
-        fetchCharacters(page)
-    }, [page])
-
-    function goPrev() {
-        setPage(page - 1)
-    }
-
-    function goNext() {
-        setPage(page + 1)
-    }
+export default function CharactersListPage({ characters, goPrev, goNext, addFavorite, removeFavorite, isFavorite }) {
 
     return (
         <div className="container">
-            <h1>Rick & Morty - Wiki</h1>
+            <div className='back-button'>
+                <Link to="/" className='btn btn-primary'> Torna alla home</Link>
+            </div>
 
             <div className="pagination">
                 <button className="btn btn-secondary" onClick={goPrev}>Prev page</button>
@@ -38,7 +18,11 @@ export default function CharactersListPage() {
             <div className="characters">
                 {
                     characters.map((character) => (
-                        <CharacterCard character={character} key={character.id} />
+                        <CharacterCard character={character} key={character.id}
+                            addFavorite={addFavorite}
+                            removeFavorite={removeFavorite}
+                            isFavorite={isFavorite}
+                        />
                     ))
                 }
             </div>
